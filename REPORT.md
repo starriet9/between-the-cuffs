@@ -188,7 +188,7 @@ F is reported in both, because the 95% CI of D lies above zero (no bootstrap res
 
 ### M2 structure
 
-Chosen on the outer-fold predictions of the patients with at least 3 forecasts (`SPEC.md` §4.1, §4.5). Source: `m2_structure.csv`. The third order follows the ARX model of Davoud et al. (J Clin Monit Comput 2025, doi:10.1007/s10877-025-01288-w), used for decision support in Kovacheva et al. (medRxiv 2026, doi:10.64898/2026.02.03.26345255); the per-patient metrics follow the latter. That model includes phenylephrine doses, and M2, which has no drug term, is not a re-implementation of it (`SPEC.md` §1).
+Chosen on the outer-fold predictions of the patients with at least 3 forecasts (`SPEC.md` §4.1, §4.5). Source: `m2_structure.csv`. The third order follows the ARX model of Davoud et al. (J Clin Monit Comput 2025, doi:10.1007/s10877-025-01288-w), used prospectively for real-time MAP forecasting in Kovacheva et al. (medRxiv 2026, doi:10.64898/2026.02.03.26345255; published in Anesth Analg 2026, doi:10.1213/ANE.0000000000008422). That model takes phenylephrine and intrathecal bupivacaine doses as inputs, and M2, which has no drug term, is not a re-implementation of it (`SPEC.md` §1). As in the preprint, RMSE, MAE, R² and FIT are each computed per patient and summarised as mean ± SD across patients (`SPEC.md` §6.1).
 
 | M2 form | Horizon structure | Patient-level mean RMSE, mmHg | Chosen |
 |---|---|---|---|

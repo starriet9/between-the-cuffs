@@ -23,9 +23,11 @@ VITALDB_URL = "https://vitaldb.net/"
 VITALDB_DOI_URL = "https://doi.org/10.1038/s41597-022-01411-5"
 # Prior work credited in block 8 (SPEC §1)
 DAVOUD_DOI = "10.1007/s10877-025-01288-w"
-KOVACHEVA_DOI = "10.64898/2026.02.03.26345255"
+KOVACHEVA_DOI = "10.64898/2026.02.03.26345255"  # medRxiv preprint (the version read)
+KOVACHEVA_AA_DOI = "10.1213/ANE.0000000000008422"  # its journal version, Anesth Analg 2026
 LEE_PPG_DOI = "10.3390/diagnostics16223713"
 SPEC_PRIOR_FRAGMENT = "#1-prior-work-this-design-builds-on"
+SPEC_METRICS_FRAGMENT = "#61-metrics"
 
 # SPEC §2.1: required on every public output, word for word
 CREDIT_STATEMENT = ("Derived from VitalDB (CC BY 4.0). Changes: cuff readings extracted by change detection; "
@@ -281,11 +283,16 @@ def blocks(site) -> list:
         Unit("p", [t("Prior work: the order of the cuff-only model (M2, third order) follows the ARX model of "
                      "Davoud SC, et al. J Clin Monit Comput 2025;39:775–785, "),
                    Seg("link", f"doi:{DAVOUD_DOI}", "doi_davoud"),
-                   t(", used for decision support in Kovacheva VP, et al. medRxiv 2026, "),
+                   t(", used prospectively for real-time MAP forecasting in Kovacheva VP, et al. medRxiv 2026, "),
                    Seg("link", f"doi:{KOVACHEVA_DOI}", "doi_kovacheva"),
-                   t("; its per-patient metrics follow the latter. That model includes phenylephrine doses; M2 "
-                     "has no drug term and is not a re-implementation of it. The pleth quality index is the "
-                     "published rule of Lee S, et al. Diagnostics 2026;16:3713, "),
+                   t(" (published in Anesth Analg 2026, "),
+                   Seg("link", f"doi:{KOVACHEVA_AA_DOI}", "doi_kovacheva_aa"),
+                   t("). That model takes phenylephrine and intrathecal bupivacaine doses as inputs; M2 has no "
+                     "drug term and is not a re-implementation of it. As in the preprint, RMSE, MAE, R² and FIT "
+                     "are each computed per patient and summarised as mean ± SD across patients (tables in "),
+                   Seg("link", "REPORT.md", "report"), t("; definitions in "),
+                   Seg("link", "SPEC.md §6.1", "spec_metrics"),
+                   t("). The pleth quality index is the published rule of Lee S, et al. Diagnostics 2026;16:3713, "),
                    Seg("link", f"doi:{LEE_PPG_DOI}", "doi_lee_ppg"),
                    t(", with its criteria and thresholds unchanged and one condition added (at least 4 beats per "
                      "window). Other prior work, and how it relates: "),

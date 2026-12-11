@@ -21,7 +21,9 @@ def link_targets(site) -> dict:
             "narrated": c.narrated_replay_url, "pdf": c.pdf_url, "licence": T.LICENCE_URL,
             "doi": T.VITALDB_DOI_URL,
             "doi_davoud": f"https://doi.org/{T.DAVOUD_DOI}", "doi_kovacheva": f"https://doi.org/{T.KOVACHEVA_DOI}",
-            "doi_lee_ppg": f"https://doi.org/{T.LEE_PPG_DOI}", "spec_prior": "SPEC.md" + T.SPEC_PRIOR_FRAGMENT}
+            "doi_kovacheva_aa": f"https://doi.org/{T.KOVACHEVA_AA_DOI}",
+            "doi_lee_ppg": f"https://doi.org/{T.LEE_PPG_DOI}", "spec_prior": "SPEC.md" + T.SPEC_PRIOR_FRAGMENT,
+            "spec_metrics": "SPEC.md" + T.SPEC_METRICS_FRAGMENT}
 
 
 def segs_md(segs, links: dict) -> str:

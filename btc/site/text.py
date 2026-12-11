@@ -21,6 +21,11 @@ SEP = " · "
 LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
 VITALDB_URL = "https://vitaldb.net/"
 VITALDB_DOI_URL = "https://doi.org/10.1038/s41597-022-01411-5"
+# Prior work credited in block 8 (SPEC §1)
+DAVOUD_DOI = "10.1007/s10877-025-01288-w"
+KOVACHEVA_DOI = "10.64898/2026.02.03.26345255"
+LEE_PPG_DOI = "10.3390/diagnostics16223713"
+SPEC_PRIOR_FRAGMENT = "#1-prior-work-this-design-builds-on"
 
 # SPEC §2.1: required on every public output, word for word
 CREDIT_STATEMENT = ("Derived from VitalDB (CC BY 4.0). Changes: cuff readings extracted by change detection; "
@@ -52,7 +57,8 @@ MEANING_HEADING = "What this means (written before the result)"
 # Block 3: the same proposal for either outcome (SPEC §8.1); a draft for the author
 NEXT_EXPERIMENT = (
     "On a platform with time-stamped vasopressor doses and 1-minute cuffs, test the increment of the pleth "
-    "waveform over an ARX model that includes the drug term: retrospectively first, then scored silently and "
+    "waveform over an ARX model that includes the drug term (Davoud et al., 2025; Kovacheva et al., 2026): "
+    "retrospectively first, then scored silently and "
     "prospectively, with the same placebo and echo controls. The drug-proxy confound is named in advance: heart "
     "rate falls after phenylephrine and rises after ephedrine, so only with the doses in the model can a gain from "
     "heart rate or the pleth be told apart from the drug. Two measurements this dataset lacks would separate more: "
@@ -272,6 +278,18 @@ def blocks(site) -> list:
                    Seg("link", "doi:10.1038/s41597-022-01411-5", "doi"),
                    t(". No VitalDB data are redistributed here; the code downloads them from the public API "
                      "at run time.")]),
+        Unit("p", [t("Prior work: the order of the cuff-only model (M2, third order) follows the ARX model of "
+                     "Davoud SC, et al. J Clin Monit Comput 2025;39:775–785, "),
+                   Seg("link", f"doi:{DAVOUD_DOI}", "doi_davoud"),
+                   t(", used for decision support in Kovacheva VP, et al. medRxiv 2026, "),
+                   Seg("link", f"doi:{KOVACHEVA_DOI}", "doi_kovacheva"),
+                   t("; its per-patient metrics follow the latter. That model includes phenylephrine doses; M2 "
+                     "has no drug term and is not a re-implementation of it. The pleth quality index is the "
+                     "published rule of Lee S, et al. Diagnostics 2026;16:3713, "),
+                   Seg("link", f"doi:{LEE_PPG_DOI}", "doi_lee_ppg"),
+                   t(", with its criteria and thresholds unchanged and one condition added (at least 4 beats per "
+                     "window). Other prior work, and how it relates: "),
+                   Seg("link", "SPEC.md §1", "spec_prior"), t(".")]),
         Unit("p", [t("Author: "), t(site.config.author_name), t(" ("),
                    Seg("link", site.config.contact, "contact"), t(").")]),
     ]))

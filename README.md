@@ -26,7 +26,7 @@ Either way, only data with time-stamped vasopressor doses can settle the questio
 
 ## Next experiment
 
-On a platform with time-stamped vasopressor doses and 1-minute cuffs, test the increment of the pleth waveform over an ARX model that includes the drug term: retrospectively first, then scored silently and prospectively, with the same placebo and echo controls. The drug-proxy confound is named in advance: heart rate falls after phenylephrine and rises after ephedrine, so only with the doses in the model can a gain from heart rate or the pleth be told apart from the drug. Two measurements this dataset lacks would separate more: the monitor's perfusion-index numeric (does pleth amplitude follow vascular tone, or only the display scaling?) and a recorded probe site (does pulse arrival time cross the blocked territory, and does inflation of a cuff on the same arm shape the pleth?). These are proposals, not results.
+On a platform with time-stamped vasopressor doses and 1-minute cuffs, test the increment of the pleth waveform over an ARX model that includes the drug term (Davoud et al., 2025; Kovacheva et al., 2026): retrospectively first, then scored silently and prospectively, with the same placebo and echo controls. The drug-proxy confound is named in advance: heart rate falls after phenylephrine and rises after ephedrine, so only with the doses in the model can a gain from heart rate or the pleth be told apart from the drug. Two measurements this dataset lacks would separate more: the monitor's perfusion-index numeric (does pleth amplitude follow vascular tone, or only the display scaling?) and a recorded probe site (does pulse arrival time cross the blocked territory, and does inflation of a cuff on the same arm shape the pleth?). These are proposals, not results.
 
 ## Replay
 
@@ -70,5 +70,7 @@ The echo and placebo controls ask of a time-series model the question I study in
 Derived from VitalDB ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Changes: cuff readings extracted by change detection; signals resampled, filtered and segmented; features computed; plots and summary statistics derived. No attempt was made to identify any person.
 
 Data: VitalDB, Lee HC, et al. Sci Data 2022;9:279, [doi:10.1038/s41597-022-01411-5](https://doi.org/10.1038/s41597-022-01411-5). No VitalDB data are redistributed here; the code downloads them from the public API at run time.
+
+Prior work: the order of the cuff-only model (M2, third order) follows the ARX model of Davoud SC, et al. J Clin Monit Comput 2025;39:775–785, [doi:10.1007/s10877-025-01288-w](https://doi.org/10.1007/s10877-025-01288-w), used for decision support in Kovacheva VP, et al. medRxiv 2026, [doi:10.64898/2026.02.03.26345255](https://doi.org/10.64898/2026.02.03.26345255); its per-patient metrics follow the latter. That model includes phenylephrine doses; M2 has no drug term and is not a re-implementation of it. The pleth quality index is the published rule of Lee S, et al. Diagnostics 2026;16:3713, [doi:10.3390/diagnostics16223713](https://doi.org/10.3390/diagnostics16223713), with its criteria and thresholds unchanged and one condition added (at least 4 beats per window). Other prior work, and how it relates: [SPEC.md §1](SPEC.md#1-prior-work-this-design-builds-on).
 
 Author: Jun-Young Cha ([github.com/starriet9](https://github.com/starriet9)).

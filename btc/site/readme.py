@@ -19,7 +19,9 @@ def link_targets(site) -> dict:
             "contact": c.contact_url, "frozen": c.frozen_url, "scored": c.scored_url,
             "vitaldb": T.VITALDB_URL, "replay": "#replay", "cases": c.page_url.rstrip("/") + "/#cases",
             "narrated": c.narrated_replay_url, "pdf": c.pdf_url, "licence": T.LICENCE_URL,
-            "doi": T.VITALDB_DOI_URL}
+            "doi": T.VITALDB_DOI_URL,
+            "doi_davoud": f"https://doi.org/{T.DAVOUD_DOI}", "doi_kovacheva": f"https://doi.org/{T.KOVACHEVA_DOI}",
+            "doi_lee_ppg": f"https://doi.org/{T.LEE_PPG_DOI}", "spec_prior": "SPEC.md" + T.SPEC_PRIOR_FRAGMENT}
 
 
 def segs_md(segs, links: dict) -> str:
